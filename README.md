@@ -8,4 +8,7 @@ An accessible internship listing interface built with HTML, CSS, and JavaScript 
 - Filter by Full Stack, Data, and Design domains
 - Empty state when no internships are found
 - Responsive layout for mobile, tablet, and desktop
-- Form labels and ke
+- Form labels and keyboard focus support
+
+## How to Run
+Open index.html in a browser.
