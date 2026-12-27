@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Internship Board</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f4f6fb;color:#222}
+header{background:#1d4ed8;color:#fff;padding:24px;text-align:center}
+main{max-width:1100px;margin:auto;padding:20px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.controls div{flex:1;min-width:200px}
+label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:12px;border:1px solid #bbb;border-radius:8px}
+input:focus,select:focus,button:focus{outline:3px solid #f59e0b}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+.card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 2px 8px #0002}
+.card h2{margin:0 0 8px;font-size:20px}
+.tag{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:4px 10px;border-radius:20px;font-size:13px}
+button{background:#1d4ed8;color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer}
+#empty{display:none;text-align:center;background:#fff;padding:30px;border-radius:12px}
+@media(min-width:768px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>Internship Board</h1>
+<p>Find internships in Full Stack, Data and Design</p>
+</header>
+<main>
+<section class="controls" aria-label="Search and filter internships">
+<div>
+<label for="search">Search internships</label>
+<input id="search" type="search" placeholder="Search role or company">
+</div>
+<div>
+<label for="domain">Filter by domain</label>
+<select id="domain">
+<option value="all">All Domains</option>
+<option value="Full Stack">Full Stack</option>
+<option value="Data">Data</option>
+<option value="Design">Design</option>
+</select>
+</div>
+</section>
+<p id="result" aria-live="polite"></p>
+<section id="board" class="grid"></section>
+<div id="empty" role="status">
+<h2>No internships found</h2>
+<p>Try a different search or filter.</p>
+</div>
+</main>
+<script>
+const internships=[
+{role:"Full Stack Development Intern",company:"EdVyro",domain:"Full Stack",location:"Remote",duration:"1 Month"},
+{role:"Frontend Developer Intern",company:"TechNova",domain:"Full Stack",location:"Chennai",duration:"3 Months"},
+{role:"Backend Developer Intern",company:"CloudWorks",domain:"Full Stack",location:"Remote",duration:"2 Months"},
+{role:"Data Analyst Intern",company:"DataMind",domain:"Data",location:"Bengaluru",duration:"3 Months"},
+{role:"Data Science Intern",company:"Insight Labs",domain:"Data",location:"Remote",duration:"6 Months"},
+{role:"UI UX Design Intern",company:"DesignHub",domain:"Design",location:"Chennai",duration:"2 Months"},
+{role:"Graphic Design Intern",company:"Pixel Studio",domain:"Design",location:"Remote",duration:"1 Month"},
+{role:"Web Developer Intern",company:"WebCraft",domain:"Full Stack",location:"Coimbatore",duration:"3 Months"}
+];
+const board=document.getElementById("board");
+const search=document.getElementById("search");
+const domain=document.getElementById("domain");
+const empty=document.getElementById("empty");
+const result=document.getElementById("result");
+function show(){
+const text=search.value.toLowerCase().trim();
+const selected=domain.value;
+const filtered=internships.filter(item=>{
+const matchText=(item.role+" "+item.company+" "+item.location).toLowerCase().includes(text);
+const matchDomain=selected==="all"||item.domain===selected;
+return matchText&&matchDomain;
+});
+board.innerHTML=filtered.map(item=>`
+<article class="card" tabindex="0">
+<span class="tag">${item.domain}</span>
+<h2>${item.role}</h2>
+<p><strong>Company:</strong> ${item.company}</p>
+<p><strong>Location:</strong> ${item.location}</p>
+<p><strong>Duration:</strong> ${item.duration}</p>
+<button type="button">Apply Now</button>
+</article>`).join("");
+empty.style.display=filtered.length?"none":"block";
+result.textContent=filtered.length+" internship(s) found";
+}
+search.addEventListener("input",show);
+domain.addEventListener("change",show);
+show();
+</script>
+</body>
+</html>
